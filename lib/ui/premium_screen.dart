@@ -58,10 +58,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                 children: [
-                  Text(
-                    l.premiumTitle,
-                    style: Theme.of(context).textTheme.displaySmall,
-                  ),
+                  BigTitle(l.premiumTitle),
                   const SizedBox(height: 20),
                   SizedBox(
                     height: 150,

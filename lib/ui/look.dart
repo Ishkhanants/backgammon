@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// Colours of the app around the board: lamp-lit wood, ivory, madder, saffron.
@@ -19,6 +21,31 @@ const _display = TextStyle(
   color: Tone.ivory,
   height: 1.12,
 );
+
+/// A large title that shrinks until its longest word fits on one line. Armenian
+/// words can be wider than a phone at full size and would be cut in two.
+class BigTitle extends StatelessWidget {
+  const BigTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.displaySmall!;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout();
+        final fit = math.min(1.0, box.maxWidth / (painter.minIntrinsicWidth + 1));
+        painter.dispose();
+        return Text(text, style: style.copyWith(fontSize: style.fontSize! * fit));
+      },
+    );
+  }
+}
 
 ThemeData appTheme() {
   const scheme = ColorScheme.dark(

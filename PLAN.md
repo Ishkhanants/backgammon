@@ -19,23 +19,25 @@ passing and this file updated, so a new session can start at the first unticked 
 
 ## Phases
 - [x] **0. Core.** Rules engine, fair dice, cube, match state, controller, store, assets.
-- [ ] **1. AI.** Trained and installed in `assets/ai/` (674k classic, 238k nardy games).
+- [x] **1. AI.** Trained and installed in `assets/ai/` (674k classic, 238k nardy games).
       Classic openings match book play. Win rate against Hard, classic / nardy:
-      Beginner 4% / 2%, Easy 14% / 7%, Medium 35% / 22%. No retuning needed.
-      LEFT: on an idle machine, `bench.exe <variant> 60 8 expert` to prove that Expert beats
-      Hard (26 nardy games gave 0.23 +- 0.26, which proves nothing); optionally train nardy longer.
+      Beginner 4% / 2%, Easy 14% / 7%, Medium 35% / 22%, Expert 54% / 58%. Expert gains
+      0.118 +- 0.031 points per game (1542 games) / 0.228 +- 0.048 (492 games).
 - [x] **2. Game screen.** Checked at four sizes.
 - [x] **3. Other screens.** Checked in four languages on a small phone and in landscape.
 - [x] **4. Services.** Ads, consent, purchase, rating prompt, banner, hints offer, licences,
       privacy entries. Uses Google's test ads until `config/release.json` exists.
-- [ ] **5. Device check.** The debug APK builds. LEFT: run it on an emulator in portrait and
-      landscape: Armenian text, sound, test ads, consent, speed of Expert, app icon, launch
-      screen. `DustCreek_Test` with `-read-only -port 5590` was free; the other emulators
-      belong to other projects.
-- [ ] **6. Release.** Done: icons, dark launch screen, signing setup, listing texts in four
-      languages, screenshots (en, ru, tr), feature graphic, privacy policy text, README.
-      LEFT: build the release bundle once; Armenian screenshots from a device; publish the
-      privacy policy (replace CONTACT_EMAIL first).
+- [x] **5. Device check.** Release build on an Android 17 emulator with 16 KB pages, portrait and
+      landscape: Armenian, launch screen, icon, sound playback, banner, rewarded and
+      between-games ads, consent (`--dart-define=CONSENT_TEST=true` shows the European form).
+      Found and fixed: crash at start in release builds (`android/app/proguard-rules.pro`).
+      Not judged: smoothness, loudness of sounds and Expert's speed on a real, slow phone.
+- [ ] **6. Release.** Done: icons, dark launch screen, signing setup, listing texts and
+      screenshots in four languages, feature graphic, privacy policy text, README. The
+      bundle builds, but with the debug key, which Play refuses.
+      LEFT: everything under "Needed from the owner", then build the bundle with
+      `config/release.json` and the upload key; publish the privacy policy (replace
+      CONTACT_EMAIL first).
 
 ## Needed from the owner
 AdMob IDs, a signing key, the `premium` product in Play Console, a contact address for the
@@ -52,4 +54,8 @@ privacy policy, and a native speaker's read of the Russian, Armenian and Turkish
 - `timeout` kills only the wrapper of `flutter` on Windows, not its children: stop leftovers
   by process id, and only your own. Other projects' builds and emulators share this machine.
 - Work is on the local branch `app`; nothing has been pushed.
+- Always try a release build on a device: the shrinker can break what debug builds and tests
+  accept. Do not edit sources while a build runs. For faster builds set
+  `GRADLE_OPTS="-Dorg.gradle.parallel=true -Dorg.gradle.caching=true"`.
+- The `flutter` wrapper fails on quoted arguments with spaces, such as `--plain-name "a b"`.
 - `flutter analyze` (about 75 s) and `flutter test -j 4` do not depend on each other: run them side by side.

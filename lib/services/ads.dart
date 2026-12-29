@@ -22,6 +22,10 @@ abstract final class AdUnits {
   );
 }
 
+/// `--dart-define=CONSENT_TEST=true` acts as if the player were in Europe, to see
+/// the consent form. Google honours it on emulators only.
+const _consentTest = bool.fromEnvironment('CONSENT_TEST');
+
 /// Ads, always after consent and never during a game.
 class Ads extends ChangeNotifier {
   Ads(this._store);
@@ -47,7 +51,11 @@ class Ads extends ChangeNotifier {
   void start() {
     if (_store.premium) return;
     ConsentInformation.instance.requestConsentInfoUpdate(
-      ConsentRequestParameters(),
+      ConsentRequestParameters(
+        consentDebugSettings: _consentTest
+            ? ConsentDebugSettings(debugGeography: DebugGeography.debugGeographyEea)
+            : null,
+      ),
       () => ConsentForm.loadAndShowConsentFormIfRequired((_) => _begin()),
       (_) => _begin(), // Offline: consent given earlier still stands.
     );

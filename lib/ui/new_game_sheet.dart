@@ -49,8 +49,8 @@ class _NewGameSheetState extends State<NewGameSheet> {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+    final choices = SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -76,10 +76,21 @@ class _NewGameSheetState extends State<NewGameSheet> {
             for (final n in const [1, 3, 5, 7])
               _chip(l.matchPoints(n), _target == n, () => _target = n),
           ]),
-          const SizedBox(height: 24),
-          FilledButton(onPressed: _start, child: Text(l.start)),
         ],
       ),
+    );
+    // The choices scroll in landscape; the button must stay in sight.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Flexible(child: choices),
+        SafeArea(
+          top: false,
+          minimum: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+          child: FilledButton(onPressed: _start, child: Text(l.start)),
+        ),
+      ],
     );
   }
 

@@ -166,6 +166,25 @@ class _Hero extends StatelessWidget {
   final Store store;
   final Alignment fade;
 
+  /// Darkens the picture towards [end].
+  static Widget _shade(Alignment end, double strength) => Positioned(
+    // One pixel too far, or the board's edge shows as a hairline.
+    left: 0,
+    top: 0,
+    right: -1,
+    bottom: -1,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: -end,
+          end: end,
+          stops: const [0.35, 0.98],
+          colors: [Tone.night.withValues(alpha: 0), Tone.night.withValues(alpha: strength)],
+        ),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -191,23 +210,9 @@ class _Hero extends StatelessWidget {
                 ),
               ),
             ),
-            // One pixel too far, or the board's edge shows as a hairline.
-            Positioned(
-              left: 0,
-              top: 0,
-              right: -1,
-              bottom: -1,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: -fade,
-                    end: fade,
-                    stops: const [0.35, 0.98],
-                    colors: [Tone.night.withValues(alpha: 0), Tone.night],
-                  ),
-                ),
-              ),
-            ),
+            _shade(fade, 1),
+            // In landscape the title would otherwise lie on ivory checkers.
+            if (fade != Alignment.bottomCenter) _shade(Alignment.bottomCenter, 0.9),
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),

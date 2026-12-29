@@ -55,10 +55,12 @@ void main() {
         await show(tester, sizes['small']!, page());
         if (language == 'en' || language == 'hy') await shot(tester, '${name}_$language');
         expect(tester.takeException(), isNull, reason: '$name in $language');
+        expect(brokenWords(tester), isEmpty, reason: '$name in $language');
       }
       store.update(() => store.language = 'en');
       await show(tester, sizes['wide']!, page());
       expect(tester.takeException(), isNull, reason: '$name in landscape');
+      if (name == 'new_game') expect(find.text('Start game').hitTestable(), findsOneWidget);
     });
   }
 }

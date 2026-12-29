@@ -517,6 +517,7 @@ class GameController extends ChangeNotifier {
       _undone = true;
     }
     hintLoading = true;
+    notice = null; // It would cover the arrows.
     _findLegal();
     _changed();
     final asked = rollId;

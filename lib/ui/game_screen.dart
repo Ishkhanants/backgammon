@@ -392,7 +392,6 @@ class _GameScreenState extends State<GameScreen> {
 
   Widget _gameOver() {
     final l = L.of(context);
-    final text = Theme.of(context).textTheme;
     final against = s.mode != GameMode.twoPlayers;
     final kind = switch (s.pointsWon ~/ s.cube) {
       3 => l.winBackgammon,
@@ -418,7 +417,7 @@ class _GameScreenState extends State<GameScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(title, style: text.displaySmall),
+                    BigTitle(title),
                     const SizedBox(height: 4),
                     Text(
                       [?kind, l.matchPoints(s.pointsWon)].join(', '),

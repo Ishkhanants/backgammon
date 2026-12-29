@@ -3,8 +3,8 @@
 //   SHOTS=store/graphics flutter test --no-pub tool/art/store_shots.dart
 //   python tool/art/make_assets.py graphics
 //
-// Armenian is missing because the test fonts lack its letters; take those
-// pictures on a device.
+// Armenian needs a Roboto with its letters, made by armenian_test_font.py: put the
+// folder in ARMENIAN_FONTS, or Armenian is left out.
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -55,8 +55,9 @@ MatchState _position(Variant v, List<Map<int, int>> men, int d1, int d2) {
 }
 
 void main() {
+  final armenian = Platform.environment['ARMENIAN_FONTS'];
   setUpAll(() async {
-    await loadFonts();
+    await loadFonts(roboto: armenian);
     final mono = File('C:/Windows/Fonts/consola.ttf');
     if (mono.existsSync()) {
       await (FontLoader('monospace')
@@ -80,7 +81,7 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   }
 
-  for (final language in const ['en', 'ru', 'tr']) {
+  for (final language in ['en', 'ru', 'tr', if (armenian != null) 'hy']) {
     testWidgets('screenshots in $language', (tester) async {
       store.update(() => store.language = language);
       await snap(

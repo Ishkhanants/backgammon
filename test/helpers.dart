@@ -43,13 +43,14 @@ const sizes = {
   'tablet': Size(800, 1200),
 };
 
-Future<void> loadFonts() async {
+/// [roboto] is a folder with another copy of Roboto, such as one with more letters.
+Future<void> loadFonts({String? roboto}) async {
   final root = Platform.environment['FLUTTER_ROOT'];
   Future<ByteData> file(String p) async => ByteData.sublistView(await File(p).readAsBytes());
   final fonts = '$root/bin/cache/artifacts/material_fonts';
   await (FontLoader('Roboto')
-        ..addFont(file('$fonts/Roboto-Regular.ttf'))
-        ..addFont(file('$fonts/Roboto-Medium.ttf')))
+        ..addFont(file('${roboto ?? fonts}/Roboto-Regular.ttf'))
+        ..addFont(file('${roboto ?? fonts}/Roboto-Medium.ttf')))
       .load();
   await (FontLoader('MaterialIcons')..addFont(file('$fonts/MaterialIcons-Regular.otf'))).load();
   await (FontLoader('Alegreya')
@@ -90,6 +91,13 @@ Future<void> show(WidgetTester tester, Size size, Widget screen) async {
   await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
   await tester.pump(const Duration(milliseconds: 100));
 }
+
+/// Texts on screen with a word too long for its line, which gets cut in two.
+List<String> brokenWords(WidgetTester tester) => [
+  for (final p in tester.renderObjectList<RenderParagraph>(find.byType(RichText)))
+    if (p.softWrap && p.getMinIntrinsicWidth(double.infinity) > p.size.width + 0.5)
+      p.text.toPlainText(),
+];
 
 Future<void> shot(WidgetTester tester, String name, {double scale = 2}) async {
   final dir = Platform.environment['SHOTS'];
