@@ -1,0 +1,63 @@
+name: backgammon
+description: "Backgammon and Long Nardy with verifiable dice and a neural-network opponent."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  audioplayers: ^6.8.1
+  crypto: ^3.0.6
+  google_mobile_ads: ^9.3.0
+  in_app_purchase: ^3.3.2
+  in_app_review: ^2.0.12
+  intl: any
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  ffi: ^2.1.4
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/ai/
+    - assets/board/
+    - assets/sfx/
+    - assets/fonts/Alegreya-OFL.txt
+    - assets/fonts/NotoSerifArmenian-OFL.txt
+  fonts:
+    - family: Alegreya
+      fonts:
+        - asset: assets/fonts/Alegreya-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Alegreya-Bold.ttf
+          weight: 700
+    - family: NotoSerifArmenian
+      fonts:
+        - asset: assets/fonts/NotoSerifArmenian-Bold.ttf
+          weight: 700
+
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: assets/icon/icon.png
+  android: true
+  ios: false
+  min_sdk_android: 24
+  adaptive_icon_background: assets/icon/background.png
+  adaptive_icon_foreground: assets/icon/foreground.png
+  adaptive_icon_foreground_inset: 8
+  adaptive_icon_monochrome: assets/icon/monochrome.png

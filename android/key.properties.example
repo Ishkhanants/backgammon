@@ -1,0 +1,6 @@
+# Copy to key.properties, which git ignores. Create the key with:
+#   keytool -genkey -v -keystore upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+storeFile=C:/path/to/upload.jks
+storePassword=
+keyAlias=upload
+keyPassword=
